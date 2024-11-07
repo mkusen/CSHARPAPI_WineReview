@@ -97,10 +97,11 @@ export default function WineUpdate() {
         const base64 = serverImage;
         const response = await WineService.setImage(id, { Base64: base64.replace('data:image/png;base64,', '') });
         console.log(id + " saveImage");
-        console.log(response);
-        if (!response.ok) {
+        console.log(response.message);
+        console.log(base64.replace('data:image/png;base64,', ''))
+        if (response.error) {
             hideLoading();
-            alert(response.data + " saveImage");
+            alert(response.message + " saveImage");
         }
 
         setCurrentImage(setServerImage);

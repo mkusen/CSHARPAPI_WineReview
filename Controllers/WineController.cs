@@ -198,9 +198,10 @@ namespace CSHARPAPI_WineReview.Controllers
         [HttpPut]
         [Route("setPicture/{id:int}")]
         public IActionResult SetPic(int id, ImageDTO image) {
+
             if (id <= 0)
             {
-                return BadRequest("Šifra mora biti veća od nula (0)");
+                return BadRequest("ID mora biti veći od nula (0)");
             }
             if (image.Base64 == null || image.Base64?.Length == 0)
             {
@@ -209,7 +210,7 @@ namespace CSHARPAPI_WineReview.Controllers
             var p = _context.Wines.Find(id);
             if (p == null)
             {
-                return BadRequest("Ne postoji vino s šifrom: " + id + ".");
+                return BadRequest("Ne postoji vino s ID: " + id + ".");
             }
             try
             {
@@ -223,7 +224,7 @@ namespace CSHARPAPI_WineReview.Controllers
                 }
                 var putanja = Path.Combine(dir + ds + id + ".png");
                 System.IO.File.WriteAllBytes(putanja, Convert.FromBase64String(image.Base64!));
-                return Ok("Uspješno pohranjena slika");
+                return Ok(new { message = "Uspješno pohranjena slika" });
             }
             catch (Exception e)
             {

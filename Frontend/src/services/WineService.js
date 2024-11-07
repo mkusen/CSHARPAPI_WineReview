@@ -84,7 +84,7 @@ async function setImage(id, image) {
     console.log("id: " + id + "image: "+ image);
     return await HttpService.put('/Wine/setPicture/' + id,image)
     .then((response)=>{return  {error: false, message: response.data};})
-    .catch(()=>{ return {error: true, message: 'Problem kod postavljanja slike vina'};});
+    .catch((e)=>{ return {error: true, message: 'Problem kod postavljanja slike vina'};});
   }
 
 export default{  
