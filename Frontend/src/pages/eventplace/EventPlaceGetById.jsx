@@ -51,23 +51,24 @@ export default function EventPlaceGetById(){
 
     return (
         <>
-           <Container>
-                <br />
-                <Stack gap={3} >
-                    <Row>                      
-                            <Col key={eventplace.id} xs={12} sm={8} md={6} lg={4}>
-                                <Card className="responsive-card">
-                                    <Card.Body>
-                                        <Card.Title>{eventplace.placeName}</Card.Title>
-                                        <Card.Text>
-                                            {eventplace.country} <br /> {eventplace.city}
-                                            <br /> {eventplace.eventName}
-                                        </Card.Text>                                        
-                                        <Button variant="outline-light" size="md"  onClick={()=>UpdateEventPlace(eventplace.id)}>Promijeni</Button>
-                                        <Button variant="outline-danger" size="md" className="buttonPosition"  onClick={()=>DeleteEventPlace(eventplace.id)}>Obriši</Button>
-                                    </Card.Body>
-                                </Card>
-                            </Col>                     
+           <Container fluid className="p-2 p-md-4">
+                <Stack gap={3}>
+                    <Row className="justify-content-center">                      
+                        <Col key={eventplace.id} xs={12} sm={10} md={8} lg={6}>
+                            <Card className="responsive-card h-100">
+                                <Card.Body className="d-flex flex-column">
+                                    <Card.Title>{eventplace.placeName}</Card.Title>
+                                    <Card.Text className="card-text">
+                                        {eventplace.country} <br /> {eventplace.city}
+                                        <br /> {eventplace.eventName}
+                                    </Card.Text>                                        
+                                    <div className="button-group mt-auto">
+                                        <Button variant="outline-light" size="sm" onClick={()=>UpdateEventPlace(eventplace.id)} className="flex-grow-1">Promijeni</Button>
+                                        <Button variant="outline-danger" size="sm" onClick={()=>DeleteEventPlace(eventplace.id)} className="flex-grow-1">Obriši</Button>
+                                    </div>
+                                </Card.Body>
+                            </Card>
+                        </Col>                     
                     </Row>
                 </Stack>
             </Container>

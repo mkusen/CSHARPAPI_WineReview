@@ -74,57 +74,56 @@ export default function EventPlaceGetAll() {
 
     return (
         <>
-            <Container>
-                <br />
-                <h4>Svi restorani</h4>
-                <Col key={1} sm={12} lg={4} md={4}>           
-            <Form.Control
-               type='text'
-               name='searchbar'
-               placeholder='unosite slova za pretragu [Enter]' 
-               maxLength={255}
-               defaultValue='' 
-               onKeyUp={Search} 
+            <Container fluid className="p-2 p-md-4">
+                <h4 className="mb-4">Svi restorani</h4>
                 
-            />         
-           </Col> 
+                <Row className="mb-4">
+                    <Col xs={12} sm={8} md={6} lg={4} className="search-input-container">
+                        <Form.Control
+                           type='text'
+                           name='searchbar'
+                           placeholder='unosite slova za pretragu [Enter]' 
+                           maxLength={255}
+                           defaultValue='' 
+                           onKeyUp={Search}
+                        />
+                    </Col>
+                </Row>
 
+                <div className="pagination-container">
+                    <Pagination size="sm">
+                        <Pagination.Prev onClick={previousPage} />
+                        <Pagination.Item disabled>{page}</Pagination.Item> 
+                        <Pagination.Next onClick={nextPage} />
+                    </Pagination>
+                </div>
 
-                <div style={{ display: "flex", justifyContent: "center" }}>
-                    <Pagination size="md" position="center">
-                                <Pagination.Prev onClick={previousPage} />
-                                <Pagination.Item disabled>{page}</Pagination.Item> 
-                                <Pagination.Next
-                                    onClick={nextPage}
-                                />
-                            </Pagination>
-                         </div>
-                <Stack gap={3} >                
-                    <Row>
+                <Stack gap={3}>                
+                    <Row className="g-3">
                         {eventplaces && eventplaces.map((e) => (
-                            <Col key={e.id} xs={12} sm={6} lg={4} xl={3} className="mb-3">
-                                <Card className="responsive-card">
-                                    <Card.Body>
+                            <Col key={e.id} xs={12} sm={6} lg={4} xl={3}>
+                                <Card className="responsive-card h-100">
+                                    <Card.Body className="d-flex flex-column">
                                         <Card.Title>{e.placeName}</Card.Title>
-                                        <Card.Subtitle className="mb-2 text-muted">{e.city}  <br /> {e.country}</Card.Subtitle>
-                                        <Button variant="outline-light" size="md"  onClick={()=>UpdateEventPlace(e.id)}>Promijeni</Button>
-                                        <Button variant="outline-danger" size="md" className="buttonPosition" onClick={()=>DeleteEventPlace(e.id)}>Obriši</Button>
+                                        <Card.Subtitle className="mb-2 text-muted text-truncate">{e.city}, {e.country}</Card.Subtitle>
+                                        <div className="button-group mt-auto">
+                                            <Button variant="outline-light" size="sm" onClick={()=>UpdateEventPlace(e.id)} className="flex-grow-1">Promijeni</Button>
+                                            <Button variant="outline-danger" size="sm" onClick={()=>DeleteEventPlace(e.id)} className="flex-grow-1">Obriši</Button>
+                                        </div>
                                     </Card.Body>
                                 </Card>
                             </Col>
                         ))}
                     </Row>
                 </Stack>
-                <br/>
-                <div style={{ display: "flex", justifyContent: "center" }}>
-                    <Pagination size="md" position="center">
-                                <Pagination.Prev onClick={previousPage} />
-                                <Pagination.Item disabled>{page}</Pagination.Item> 
-                                <Pagination.Next
-                                    onClick={nextPage}
-                                />
-                            </Pagination>
-                         </div>
+
+                <div className="pagination-container">
+                    <Pagination size="sm">
+                        <Pagination.Prev onClick={previousPage} />
+                        <Pagination.Item disabled>{page}</Pagination.Item> 
+                        <Pagination.Next onClick={nextPage} />
+                    </Pagination>
+                </div>
             </Container>
 
         </>

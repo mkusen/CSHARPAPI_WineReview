@@ -69,15 +69,14 @@ export default function WineGetById() {
 
     return (
         <>
-            <Container>
-                <br />
-                <Stack gap={3} >
-                    <Row>
-                        <Col key={wine.id} xs={12} sm={8} md={6} lg={4}>
+            <Container fluid className="p-2 p-md-4">
+                <Stack gap={3}>
+                    <Row className="justify-content-center">
+                        <Col key={wine.id} xs={12} sm={10} md={8} lg={6}>
                        
-                            <Card className="responsive-card">
-                            <Card.Img variant="top" src={pics(wine)} />
-                                <Card.Body>
+                            <Card className="responsive-card h-100">
+                                <Card.Img variant="top" src={pics(wine)} />
+                                <Card.Body className="d-flex flex-column">
                                
                                     <Card.Title>{wine.maker}</Card.Title>
                                     <Card.Text>
@@ -85,8 +84,10 @@ export default function WineGetById() {
                                         <br /> {"Cijena: " + wine.price + " €"}
                                     </Card.Text>
 
-                                    <Button variant="outline-light" size="md" onClick={() => UpdateWine(wine.id)}>Promijeni</Button>
-                                    <Button variant="outline-danger" size="md" className="buttonPosition" onClick={() => DeleteWine(wine.id)}>Obriši</Button>
+                                    <div className="button-group mt-auto">
+                                        <Button variant="outline-light" size="sm" onClick={() => UpdateWine(wine.id)} className="flex-grow-1">Promijeni</Button>
+                                        <Button variant="outline-danger" size="sm" onClick={() => DeleteWine(wine.id)} className="flex-grow-1">Obriši</Button>
+                                    </div>
                                 </Card.Body>
                             </Card>
                         </Col>
@@ -96,8 +97,4 @@ export default function WineGetById() {
 
         </>
     )
-
-
-
-   
 }

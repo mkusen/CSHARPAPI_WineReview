@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import ReviewerService from "../../services/ReviewerService";
 import useLoading from "../../hooks/useLoading";
-import { Button, Card, Col, Container } from "react-bootstrap";
+import { Button, Card, Col, Container, Row, Stack } from "react-bootstrap";
 
 
 export default function ReviewerGetById() {
@@ -48,19 +48,23 @@ export default function ReviewerGetById() {
 
     return (
         <>
-            <Container>
-                <br />
-                    <Col key={1} xs={12} sm={8} md={6} lg={4}>
-                     <Card className="responsive-card">
-                        <Card.Body>
-                            <Card.Title>{reviewer.firstName} {reviewer.lastName}</Card.Title>
-                            <Card.Subtitle className="mb-2 text-muted">{reviewer.email}</Card.Subtitle>
-                            <Button variant="outline-light" size="md"   onClick={()=>UpdateReviewer(reviewer.id)}>Promijeni</Button>
-                            <Button variant="outline-danger" size="md" className="buttonPosition"  onClick={()=>DeleteReviewer(reviewer.id)}>Obriši</Button>
-                        </Card.Body>
-                    </Card>  
-                    </Col>
-              
+            <Container fluid className="p-2 p-md-4">
+                <Stack gap={3}>
+                    <Row className="justify-content-center">
+                        <Col key={1} xs={12} sm={10} md={8} lg={6}>
+                            <Card className="responsive-card h-100">
+                                <Card.Body className="d-flex flex-column">
+                                    <Card.Title>{reviewer.firstName} {reviewer.lastName}</Card.Title>
+                                    <Card.Subtitle className="mb-2 text-muted text-truncate">{reviewer.email}</Card.Subtitle>
+                                    <div className="button-group mt-auto">
+                                        <Button variant="outline-light" size="sm" onClick={()=>UpdateReviewer(reviewer.id)} className="flex-grow-1">Promijeni</Button>
+                                        <Button variant="outline-danger" size="sm" onClick={()=>DeleteReviewer(reviewer.id)} className="flex-grow-1">Obriši</Button>
+                                    </div>
+                                </Card.Body>
+                            </Card>  
+                        </Col>
+                    </Row>
+                </Stack>
             </Container>
 
         </>

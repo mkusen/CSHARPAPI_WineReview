@@ -85,44 +85,45 @@ export default function WineGetAll() {
 
     return (
         <>
-            <Container>
-                <br />
-                <h4>Sva vina</h4>
-                <Col key={1} sm={12} lg={4} md={4}>
-                    <Form.Control
-                        type='text'
-                        name='searchbar'
-                        placeholder='pretraži [Enter]'
-                        maxLength={255}
-                        defaultValue=''
-                        onKeyUp={search}
-                    />
-                </Col>
-                <br />
+            <Container fluid className="p-2 p-md-4">
+                <h4 className="mb-4">Sva vina</h4>
+                <Row className="mb-4">
+                    <Col xs={12} sm={8} md={6} lg={4} className="search-input-container">
+                        <Form.Control
+                            type='text'
+                            name='searchbar'
+                            placeholder='pretraži [Enter]'
+                            maxLength={255}
+                            defaultValue=''
+                            onKeyUp={search}
+                        />
+                    </Col>
+                </Row>
 
-                <div style={{ display: "flex", justifyContent: "center" }}>
-                    <Pagination size="md" position="center">
+                <div className="pagination-container">
+                    <Pagination size="sm">
                         <Pagination.Prev onClick={previousPage} />
                         <Pagination.Item disabled>{page}</Pagination.Item>
-                        <Pagination.Next
-                            onClick={nextPage}
-                        />
+                        <Pagination.Next onClick={nextPage} />
                     </Pagination>
                 </div>
-                <Stack gap={3} >
-                    <Row>
+
+                <Stack gap={3}>
+                    <Row className="g-3">
                         {wines && wines.map((w) => (
-                            <Col key={w.id} xs={12} sm={6} lg={4} xl={3} className="mb-3">
-                                <Card className="responsive-card">
+                            <Col key={w.id} xs={12} sm={6} lg={4} xl={3}>
+                                <Card className="responsive-card h-100">
                                     <Card.Img variant="top" src={pics(w)} />
-                                    <Card.Body>
+                                    <Card.Body className="d-flex flex-column">
                                         <Card.Title>{w.maker}</Card.Title>
-                                        <Card.Text>
+                                        <Card.Text className="card-text">
                                             {w.wineName} <br /> {"Berba " + w.yearOfHarvest}
                                             <br /> {"Cijena: " + w.price + " €"}
                                         </Card.Text>
-                                        <Button variant="outline-light" size="md" onClick={() => UpdateWine(w.id)}>Promijeni</Button>
-                                        <Button variant="outline-danger" size="md" className="buttonPosition" onClick={() => DeleteWine(w.id)}>Obriši</Button>
+                                        <div className="button-group mt-auto">
+                                            <Button variant="outline-light" size="sm" onClick={() => UpdateWine(w.id)} className="flex-grow-1">Promijeni</Button>
+                                            <Button variant="outline-danger" size="sm" onClick={() => DeleteWine(w.id)} className="flex-grow-1">Obriši</Button>
+                                        </div>
                                     </Card.Body>
                                 </Card>
                             </Col>
@@ -130,14 +131,11 @@ export default function WineGetAll() {
                     </Row>
                 </Stack>
 
-                <br />
-                <div style={{ display: "flex", justifyContent: "center" }}>
-                    <Pagination size="md" position="center">
+                <div className="pagination-container">
+                    <Pagination size="sm">
                         <Pagination.Prev onClick={previousPage} />
                         <Pagination.Item disabled>{page}</Pagination.Item>
-                        <Pagination.Next
-                            onClick={nextPage}
-                        />
+                        <Pagination.Next onClick={nextPage} />
                     </Pagination>
                 </div>
             </Container>

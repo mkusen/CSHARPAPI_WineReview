@@ -61,60 +61,59 @@ export default function TastingGetAll() {
 
     return (
         <>
-            <Container >
-                    <br />
-                    <h4>Sve recenzije</h4>
+            <Container fluid className="p-2 p-md-4">
+                <h4 className="mb-4">Sve recenzije</h4>
 
-          
-                    <div style={{ display: "flex", justifyContent: "center" }}>
-                    <Pagination size="md" position="center">
-                                <Pagination.Prev onClick={previousPage} />
-                                <Pagination.Item disabled>{page}</Pagination.Item> 
-                                <Pagination.Next
-                                    onClick={nextPage}
-                                />
-                            </Pagination>
-                         </div>
-                    <Stack gap={3} >
-                        <Row>
-                            {tastings && tastings.map((t) => (
-                                <Col key={t.id} xs={12} sm={6} lg={4} xl={3} className="mb-3">
-                            
-                                    <Card className="responsive-card">
-                                    
-                                        <Card.Body>
-                                            <Button variant="outline-light" size="md" onClick={() => WineById(t.wineId)}>{t.wineName}</Button>
-                                           
-                                            <Button variant="outline-light" size="md" onClick={() => EventPlaceById(t.eventId)}>{t.eventName}</Button>
-                                            <Button variant="outline-light" size="md" onClick={() => ReviewerById(t.reviewerId)}>{t.reviewerName}</Button>
-                                            <Card.Text >  <br /> {t.review}</Card.Text>
-                                            <Button variant="outline-light" type="submit" size="md" className="d-grid gap-2"
-                                                onClick={() => TastingGetById(t.id)}>
-                                                Uredi recenziju
-                                            </Button>
+                <div className="pagination-container">
+                    <Pagination size="sm">
+                        <Pagination.Prev onClick={previousPage} />
+                        <Pagination.Item disabled>{page}</Pagination.Item> 
+                        <Pagination.Next onClick={nextPage} />
+                    </Pagination>
+                </div>
 
-                                        </Card.Body>
+                <Stack gap={3}>
+                    <Row className="g-3">
+                        {tastings && tastings.map((t) => (
+                            <Col key={t.id} xs={12} sm={6} lg={4} xl={3}>
+                                <Card className="responsive-card h-100">
+                                    <Card.Body className="d-flex flex-column">
+                                        <div className="button-group mb-3">
+                                            <Button variant="outline-light" size="sm" onClick={() => WineById(t.wineId)} className="flex-grow-1">{t.wineName}</Button>
+                                        </div>
+                                        
+                                        <div className="button-group mb-3">
+                                            <Button variant="outline-light" size="sm" onClick={() => EventPlaceById(t.eventId)} className="flex-grow-1">{t.eventName}</Button>
+                                        </div>
+                                        
+                                        <div className="button-group mb-3">
+                                            <Button variant="outline-light" size="sm" onClick={() => ReviewerById(t.reviewerId)} className="flex-grow-1">{t.reviewerName}</Button>
+                                        </div>
+                                        
+                                        <Card.Text className="card-text">
+                                            {t.review}
+                                        </Card.Text>
+                                        
+                                        <Button variant="outline-light" type="submit" size="sm" className="mt-auto w-100"
+                                            onClick={() => TastingGetById(t.id)}>
+                                            Uredi recenziju
+                                        </Button>
+                                    </Card.Body>
+                                </Card>
+                            </Col>
+                        ))}
+                    </Row>
+                </Stack>
 
-                                    </Card>
-                                </Col>
-                            ))}
-                        </Row>
-                    </Stack>
-                    <br/>
-                    <div style={{ display: "flex", justifyContent: "center" }}>
-                    <Pagination size="md" position="center">
-                                <Pagination.Prev onClick={previousPage} />
-                                <Pagination.Item disabled>{page}</Pagination.Item> 
-                                <Pagination.Next
-                                    onClick={nextPage}
-                                />
-                            </Pagination>
-                         </div>
-                </Container>
+                <div className="pagination-container">
+                    <Pagination size="sm">
+                        <Pagination.Prev onClick={previousPage} />
+                        <Pagination.Item disabled>{page}</Pagination.Item> 
+                        <Pagination.Next onClick={nextPage} />
+                    </Pagination>
+                </div>
+            </Container>
         </>
     )
-
-
-
 }
 
