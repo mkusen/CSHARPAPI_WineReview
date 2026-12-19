@@ -50,8 +50,8 @@ export default function ReviewerGetById() {
         <>
             <Container>
                 <br />
-                    <Col key={1}>
-                     <Card style={{ width: '18rem' }}>
+                    <Col key={1} xs={12} sm={8} md={6} lg={4}>
+                     <Card className="responsive-card">
                         <Card.Body>
                             <Card.Title>{reviewer.firstName} {reviewer.lastName}</Card.Title>
                             <Card.Subtitle className="mb-2 text-muted">{reviewer.email}</Card.Subtitle>

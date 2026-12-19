@@ -61,8 +61,7 @@ export default function TastingGetAll() {
 
     return (
         <>
-            <body>
-                <Container >
+            <Container >
                     <br />
                     <h4>Sve recenzije</h4>
 
@@ -79,9 +78,9 @@ export default function TastingGetAll() {
                     <Stack gap={3} >
                         <Row>
                             {tastings && tastings.map((t) => (
-                                <Col key={t.id}>
+                                <Col key={t.id} xs={12} sm={6} lg={4} xl={3} className="mb-3">
                             
-                                    <Card style={{ width: '16rem' }}>
+                                    <Card className="responsive-card">
                                     
                                         <Card.Body>
                                             <Button variant="outline-light" size="md" onClick={() => WineById(t.wineId)}>{t.wineName}</Button>
@@ -112,7 +111,6 @@ export default function TastingGetAll() {
                             </Pagination>
                          </div>
                 </Container>
-            </body>
         </>
     )
 

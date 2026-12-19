@@ -102,8 +102,8 @@ export default function EventPlaceGetAll() {
                 <Stack gap={3} >                
                     <Row>
                         {eventplaces && eventplaces.map((e) => (
-                            <Col key={e.id}>
-                                <Card style={{ width: '18rem' }}>
+                            <Col key={e.id} xs={12} sm={6} lg={4} xl={3} className="mb-3">
+                                <Card className="responsive-card">
                                     <Card.Body>
                                         <Card.Title>{e.placeName}</Card.Title>
                                         <Card.Subtitle className="mb-2 text-muted">{e.city}  <br /> {e.country}</Card.Subtitle>

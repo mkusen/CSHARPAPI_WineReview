@@ -11,11 +11,6 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddControllers();
-/// <summary>
-/// Configures Swagger/OpenAPI services.
-/// </summary>
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
 
 /// <summary>
 /// Configures the database context for WineReview using SQL Server.
@@ -38,20 +33,16 @@ builder.Services.AddCors(options =>
 /// <summary>
 /// Configures AutoMapper with the WineReview mapping profile.
 /// </summary>
-builder.Services.AddAutoMapper(typeof(WineReviewMappingProfile));
+builder.Services.AddAutoMapper(config =>
+{
+    config.AddProfile<WineReviewMappingProfile>();
+});
 
 var app = builder.Build();
 
 /// <summary>
 /// Configures the HTTP request pipeline.
 /// </summary>
-app.UseSwagger();
-app.UseSwaggerUI(options =>
-{
-    options.ConfigObject.AdditionalItems.Add("requestSnippetsEnabled", true);
-    options.EnableTryItOutByDefault();
-});
-
 app.UseHttpsRedirection();
 
 /// <summary>

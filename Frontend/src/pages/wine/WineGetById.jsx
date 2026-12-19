@@ -73,9 +73,9 @@ export default function WineGetById() {
                 <br />
                 <Stack gap={3} >
                     <Row>
-                        <Col key={wine.id}>
+                        <Col key={wine.id} xs={12} sm={8} md={6} lg={4}>
                        
-                            <Card style={{ width: '18rem' }}>
+                            <Card className="responsive-card">
                             <Card.Img variant="top" src={pics(wine)} />
                                 <Card.Body>
                                

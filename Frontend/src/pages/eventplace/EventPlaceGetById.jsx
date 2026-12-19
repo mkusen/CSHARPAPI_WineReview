@@ -55,8 +55,8 @@ export default function EventPlaceGetById(){
                 <br />
                 <Stack gap={3} >
                     <Row>                      
-                            <Col key={eventplace.id}>
-                                <Card style={{ width: '18rem' }}>
+                            <Col key={eventplace.id} xs={12} sm={8} md={6} lg={4}>
+                                <Card className="responsive-card">
                                     <Card.Body>
                                         <Card.Title>{eventplace.placeName}</Card.Title>
                                         <Card.Text>

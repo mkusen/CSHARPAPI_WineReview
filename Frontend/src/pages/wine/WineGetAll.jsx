@@ -112,8 +112,8 @@ export default function WineGetAll() {
                 <Stack gap={3} >
                     <Row>
                         {wines && wines.map((w) => (
-                            <Col key={w.id}>
-                                <Card style={{ width: '18rem' }}>
+                            <Col key={w.id} xs={12} sm={6} lg={4} xl={3} className="mb-3">
+                                <Card className="responsive-card">
                                     <Card.Img variant="top" src={pics(w)} />
                                     <Card.Body>
                                         <Card.Title>{w.maker}</Card.Title>

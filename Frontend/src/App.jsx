@@ -1,6 +1,5 @@
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './App.css'
-import { Container} from 'react-bootstrap';
 import { Route, Routes } from 'react-router-dom';
 import { RoutesNames } from './constants';
 import EntryPage from './pages/EntryPage';
@@ -37,9 +36,8 @@ function App() {
   return (
     <>
     <LoadingSpinner />
-      <Container className='app'>
       <NavBarWineReview />
-          <Routes>
+      <Routes>
             <Route path={RoutesNames.HOME} element={<EntryPage />} />
 
             <Route path={RoutesNames.REVIEWER_GET_ALL} element={<ReviewerGetAll />} />
@@ -65,9 +63,7 @@ function App() {
           </Routes>
 
    <br/><strong><p className='right'>Wine Review &copy; {year()}</p> </strong>
-       
-      </Container>
-    </>
+   </>
   )
 }
 

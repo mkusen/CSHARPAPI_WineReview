@@ -49,8 +49,8 @@ return (
   <>
       <Container>
           <br />
-              <Col key={tasting.id}>
-               <Card style={{ width: '18rem' }}>
+              <Col key={tasting.id} xs={12} sm={8} md={6} lg={4}>
+               <Card className="responsive-card">
                   <Card.Body>
                       <Card.Title><h4 className='colorBlue'>Restoran:</h4>{tasting.eventName}</Card.Title>
                       <Card.Subtitle className="mb-2 text-muted"><h5 className='colorBlue'>Vino: </h5>{tasting.wineName}</Card.Subtitle>

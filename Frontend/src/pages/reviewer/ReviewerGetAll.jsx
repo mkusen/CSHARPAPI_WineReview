@@ -105,8 +105,8 @@ export default function ReviewerGetAll() {
                 <Stack gap={3} >        
                     <Row>                      
                         {reviewers && reviewers.map((r) => (
-                            <Col key={r.id}>
-                                <Card style={{ width: '18rem' }}>
+                            <Col key={r.id} xs={12} sm={6} lg={4} xl={3} className="mb-3">
+                                <Card className="responsive-card">
                                     <Card.Body>
                                         <Card.Title>{r.firstName} {r.lastName}</Card.Title>
                                         <Card.Subtitle className="mb-2 text-muted">{r.email}</Card.Subtitle>
