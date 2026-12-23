@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import WineService from "../../services/WineService";
 import { Button, Card, Col, Container, Form, Pagination, Row, Stack } from "react-bootstrap";
 import useLoading from "../../hooks/useLoading";
-import { BACKEND_URL } from "../../constants";
+import { getWineImageUrl } from "../../constants";
 import noimage from '../../assets/noimage.png'; 
 
 export default function WineGetAll() {
@@ -69,9 +69,8 @@ export default function WineGetAll() {
     }
 
     function pics(w) {
-
-        if (w.pics != null) {
-            return BACKEND_URL + w.pics + `?${Date.now()}`;
+        if (w && w.id) {
+            return `${getWineImageUrl(w.id)}?${Date.now()}`;
         }
 
         return noimage;
@@ -113,7 +112,12 @@ export default function WineGetAll() {
                         {wines && wines.map((w) => (
                             <Col key={w.id} xs={12} sm={6} lg={4} xl={3}>
                                 <Card className="responsive-card h-100">
-                                    <Card.Img variant="top" src={pics(w)} />
+                                    <Card.Img
+                                        variant="top"
+                                        className="wine-card-image"
+                                        src={pics(w)}
+                                        onError={(event) => { event.currentTarget.src = noimage; }}
+                                    />
                                     <Card.Body className="d-flex flex-column">
                                         <Card.Title>{w.maker}</Card.Title>
                                         <Card.Text className="card-text">

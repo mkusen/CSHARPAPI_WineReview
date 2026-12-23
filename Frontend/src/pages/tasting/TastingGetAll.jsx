@@ -62,7 +62,7 @@ export default function TastingGetAll() {
     return (
         <>
             <Container fluid className="p-2 p-md-4">
-                <h4 className="mb-4">Sve recenzije</h4>
+                <h4 className="mb-4 text-center">Sve recenzije</h4>
 
                 <div className="pagination-container">
                     <Pagination size="sm">

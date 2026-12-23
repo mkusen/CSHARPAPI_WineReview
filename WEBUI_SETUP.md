@@ -79,10 +79,10 @@ Ensure the database exists and the Windows account running the application has a
 ### For Frontend Development
 If you want to modify the React UI:
 1. Install Node.js from https://nodejs.org/
-2. Navigate to `Frontend/` directory
-3. Run `npm install` to restore dependencies
-4. Run `npm run dev` for development server with hot reload
-5. Run `npm run build` to rebuild for production
+2. From the project root, run `npm install --prefix Frontend` to restore dependencies
+3. Run `npm run dev` from the project root for the development server with hot reload.
+   To listen on your network, use `npm run dev -- --host 0.0.0.0`.
+4. Run `npm --prefix Frontend run build` to rebuild for production
 
 ### For Backend Development
 Modify the ASP.NET Core controllers in `Controllers/`:

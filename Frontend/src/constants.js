@@ -31,3 +31,7 @@ export const RoutesNames = {
 
 
 export const BACKEND_URL = 'https://localhost:7096/api/v1';
+
+export function getWineImageUrl(id) {
+    return `${new URL(BACKEND_URL).origin}/images/wines/${id}.png`;
+}

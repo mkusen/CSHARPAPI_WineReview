@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import useLoading from "../../hooks/useLoading";
 import { useNavigate } from "react-router-dom";
 import WineService from "../../services/WineService";
-import { BACKEND_URL, RoutesNames } from "../../constants";
-import { Button, Card, Col, Container, Image, Row, Stack } from "react-bootstrap";
+import { getWineImageUrl, RoutesNames } from "../../constants";
+import { Button, Card, Col, Container, Row, Stack } from "react-bootstrap";
 import noimage from '../../assets/noimage.png';
 
 
@@ -18,8 +18,6 @@ export default function WineGetById() {
     
     const [wine, setWine] = useState({});
     const { showLoading, hideLoading } = useLoading();
-    const [currentImage, setCurrentImage] = useState('');
-
     const navigate = useNavigate();
 
     async function WineById() {
@@ -27,11 +25,6 @@ export default function WineGetById() {
         await WineService.getWineById(id)
         .then((response)=>{
             setWine(response.message);
-            if (response.message.pics != null) {
-                setCurrentImage(BACKEND_URL + response.message.pics + `?${Date.now()}`);
-            } else {
-                setCurrentImage(noimage);
-            }
             hideLoading();
         })
         .catch((e)=>{console.log(e)});
@@ -54,9 +47,8 @@ export default function WineGetById() {
      }
 
      function pics(w) {
-
-        if (w.pics != null) {
-            return BACKEND_URL + w.pics + `?${Date.now()}`;
+        if (w && w.id) {
+            return `${getWineImageUrl(w.id)}?${Date.now()}`;
         }
 
         return noimage;
@@ -75,7 +67,12 @@ export default function WineGetById() {
                         <Col key={wine.id} xs={12} sm={10} md={8} lg={6}>
                        
                             <Card className="responsive-card h-100">
-                                <Card.Img variant="top" src={pics(wine)} />
+                                <Card.Img
+                                    variant="top"
+                                    className="wine-card-image"
+                                    src={pics(wine)}
+                                    onError={(event) => { event.currentTarget.src = noimage; }}
+                                />
                                 <Card.Body className="d-flex flex-column">
                                
                                     <Card.Title>{wine.maker}</Card.Title>

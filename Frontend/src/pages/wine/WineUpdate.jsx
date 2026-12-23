@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import useLoading from "../../hooks/useLoading";
 import { Link, useNavigate } from "react-router-dom";
 import WineService from "../../services/WineService";
-import { BACKEND_URL, RoutesNames } from "../../constants";
+import { getWineImageUrl, RoutesNames } from "../../constants";
 import { Button, Col, Form, Image, Row } from "react-bootstrap";
 import noimage from '../../assets/noimage.png';
 import Cropper from 'react-cropper';
@@ -17,7 +17,7 @@ export default function WineUpdate() {
     const [wine, setWine] = useState({});
     const navigate = useNavigate();
     const [currentImage, setCurrentImage] = useState('');
-    const [cropedImage, setCropedImage] = useState('');
+    const [croppedImage, setCroppedImage] = useState('');
     const [serverImage, setServerImage] = useState('');
     const cropperRef = useRef(null);
 
@@ -32,11 +32,7 @@ export default function WineUpdate() {
             return;
         }
         setWine(response.message);
-        if (response.message.pics != null) {
-            setCurrentImage(BACKEND_URL + response.message.pics + `?${Date.now()}`); // ovaj Date je da uvijek dovuče zadnju sliku
-        } else {
-            setCurrentImage(noimage);
-        }
+        setCurrentImage(`${getWineImageUrl(id)}?${Date.now()}`);
 
     }
 
@@ -68,44 +64,71 @@ export default function WineUpdate() {
 
 
     function onCrop() {
-        setServerImage(cropperRef.current.cropper.getCroppedCanvas().toDataURL());
+        const cropper = cropperRef.current && cropperRef.current.cropper;
+        if (!cropper) {
+            return;
+        }
+
+        const canvas = cropper.getCroppedCanvas({
+            width: 600,
+            height: 800,
+            imageSmoothingEnabled: true,
+            imageSmoothingQuality: 'high',
+        });
+        if (canvas) {
+            setServerImage(canvas.toDataURL('image/png'));
+        }
     }
 
-
     function onChangeImage(e) {
-        e.preventDefault();
-
-        let files;
-        if (e.dataTransfer) {
-            files = e.dataTransfer.files;
-        } else if (e.target) {
-            files = e.target.files;
+        const file = e.target.files && e.target.files[0];
+        if (!file) {
+            return;
         }
+        if (!file.type.startsWith('image/')) {
+            alert('Odaberite datoteku slike.');
+            e.target.value = '';
+            return;
+        }
+
         const reader = new FileReader();
         reader.onload = () => {
-            setCropedImage(reader.result);
+            if (typeof reader.result !== 'string') {
+                alert('Nije moguće pročitati sliku.');
+                return;
+            }
+            setCroppedImage(reader.result);
+            setServerImage('');
         };
-        try {
-            reader.readAsDataURL(files[0]);
-        } catch (error) {
-            console.error(error);
-        }
+        reader.onerror = () => alert('Nije moguće pročitati sliku.');
+        reader.readAsDataURL(file);
     }
 
     async function saveImage() {
-        showLoading();
-        const base64 = serverImage;
-        const response = await WineService.setImage(id, { Base64: base64.replace('data:image/png;base64,', '') });
-        console.log(id + " saveImage");
-        console.log(response.message);
-        console.log(base64.replace('data:image/png;base64,', ''))
-        if (response.error) {
-            hideLoading();
-            alert(response.message + " saveImage");
+        if (!serverImage || !id) {
+            return;
         }
 
-        setCurrentImage(setServerImage);
-        hideLoading();
+        const base64 = serverImage.split(',')[1];
+        if (!base64) {
+            alert('Nije moguće pripremiti sliku za spremanje.');
+            return;
+        }
+
+        showLoading();
+        try {
+            const response = await WineService.setImage(id, { Base64: base64 });
+            if (response.error) {
+                alert(response.message);
+                return;
+            }
+
+            setCurrentImage(`${getWineImageUrl(id)}?${Date.now()}`);
+            setCroppedImage('');
+            setServerImage('');
+        } finally {
+            hideLoading();
+        }
     }
 
 
@@ -151,6 +174,7 @@ export default function WineUpdate() {
                                 <Image
                                     src={currentImage}
                                     className='slika'
+                                    onError={(event) => { event.currentTarget.src = noimage; }}
                                 />
                             </Col>
 
@@ -159,7 +183,7 @@ export default function WineUpdate() {
                                     <>
                                         <p className='form-label'>Nova slika</p>
                                         <Image
-                                            src={serverImage || cropedImage}
+                                            src={serverImage || croppedImage}
                                             className='slika'
                                         />
                                     </>
@@ -186,27 +210,34 @@ export default function WineUpdate() {
                 </Col>
 
                 <Col key='2' sm={12} lg={6} md={6}>
-                    <input className='mb-3' type='file' onChange={onChangeImage} />
+                    <input className='mb-3' type='file' accept='image/*' onChange={onChangeImage} />
                     <Button disabled={!serverImage} onClick={saveImage}>
                         Spremi sliku
                     </Button>
 
-                    <Cropper
-                        src={cropedImage}
-                        style={{ height: 400, width: '100%' }}
-                        initialAspectRatio={1}
-                        guides={true}
-                        viewMode={1}
-                        minCropBoxWidth={50}
-                        minCropBoxHeight={50}
-                        cropBoxResizable={false}
-                        background={false}
-                        responsive={true}
-                        checkOrientation={false}
-                        cropstart={onCrop}
-                        cropend={onCrop}
-                        ref={cropperRef}
-                    />
+                    <p className="small text-muted mt-2">
+                        Izrez slike 3:4, sprema se kao 600 × 800 px.
+                    </p>
+                    <div className="wine-cropper-frame">
+                        <Cropper
+                            src={croppedImage}
+                            style={{ height: '100%', width: '100%' }}
+                            aspectRatio={3 / 4}
+                            initialAspectRatio={3 / 4}
+                            autoCropArea={1}
+                            guides={true}
+                            viewMode={1}
+                            minCropBoxWidth={50}
+                            minCropBoxHeight={50}
+                            cropBoxResizable={false}
+                            background={false}
+                            responsive={true}
+                            checkOrientation={true}
+                            cropend={onCrop}
+                            ready={onCrop}
+                            ref={cropperRef}
+                        />
+                    </div>
                 </Col>
 
             </Row>
