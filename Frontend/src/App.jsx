@@ -37,7 +37,8 @@ function App() {
     <>
     <LoadingSpinner />
       <NavBarWineReview />
-      <Routes>
+      <main className="app-section">
+        <Routes>
             <Route path={RoutesNames.HOME} element={<EntryPage />} />
 
             <Route path={RoutesNames.REVIEWER_GET_ALL} element={<ReviewerGetAll />} />
@@ -61,6 +62,7 @@ function App() {
             <Route path={RoutesNames.TASTING_UPDATE} element={<TastingUpdate />} />
             
           </Routes>
+      </main>
 
    <br/><strong><p className='right'>Wine Review &copy; {year()}</p> </strong>
    </>

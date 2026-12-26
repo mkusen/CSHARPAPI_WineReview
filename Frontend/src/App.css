@@ -49,7 +49,16 @@
 
 body{
   background-color: lightblue;
-  background-image: url('/images/wine-background.png');
+  background-image: url('/images/wine-review_backgroud.jpeg');
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.app-section {
+  min-height: calc(100vh - 56px);
+  background-image: url('/images/wine-review_backgroud.jpeg');
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -132,7 +141,7 @@ img{
 
 .navbar-page{
   background-color: lightblue;
-  background-image: url('/images/wine-background.png');
+  background-image: url('/images/wine-review_backgroud.jpeg');
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
